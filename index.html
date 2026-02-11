@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poly.fun - Meme Coin Prediction Markets</title>
+    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-content">
+            <a href="#" class="logo" onclick="showPage('markets'); return false;">
+                <img src="logo.png" alt="Poly.fun" class="logo-img">
+                <span class="logo-text">poly<span class="accent">.fun</span></span>
+            </a>
+            
+            <div class="nav-links">
+                <a href="#" class="nav-link active" data-page="markets">Markets</a>
+                <a href="#" class="nav-link" data-page="leaderboard">Leaderboard</a>
+                <a href="#" class="nav-link" data-page="portfolio">Portfolio</a>
+                <a href="#" class="nav-link" data-page="create">Create</a>
+            </div>
+            
+            <div class="nav-actions">
+                <button class="btn-connect" id="connectBtn">Connect Wallet</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== MARKETS PAGE ===== -->
+    <div id="page-markets" class="page active">
+        <section class="hero">
+            <div class="hero-content">
+                <div class="hero-badge">Prediction Markets for Degens</div>
+                <h1>Bet on Meme Coins.<br><span class="gradient-text">Win Big.</span></h1>
+                <p class="hero-sub">Trade predictions on pump.fun tokens. Will it moon or dump? Put your SOL where your mouth is.</p>
+            </div>
+            <div class="hero-glow"></div>
+        </section>
+
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters-row">
+                    <div class="filter-tabs">
+                        <button class="filter-tab active" data-filter="all">All Markets</button>
+                        <button class="filter-tab" data-filter="mcap">Market Cap</button>
+                        <button class="filter-tab" data-filter="price">Price Target</button>
+                        <button class="filter-tab" data-filter="flip">Flippening</button>
+                    </div>
+                    <div class="search-box">
+                        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
+                        <input type="text" placeholder="Search markets..." id="searchInput">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="markets-section">
+            <div class="container">
+                <div class="markets-grid" id="marketsGrid"></div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== LEADERBOARD PAGE ===== -->
+    <div id="page-leaderboard" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1>Leaderboard</h1>
+                <p>Top predictors ranked by profit</p>
+            </div>
+        </section>
+        <section class="leaderboard-section full">
+            <div class="container">
+                <!-- Stats Cards -->
+                <div class="lb-stats">
+                    <div class="lb-stat-card">
+                        <div class="lb-stat-value" id="lbTotalTrades">0</div>
+                        <div class="lb-stat-label">Total Trades</div>
+                    </div>
+                    <div class="lb-stat-card">
+                        <div class="lb-stat-value" id="lbTotalVolume">0 SOL</div>
+                        <div class="lb-stat-label">Total Volume</div>
+                    </div>
+                    <div class="lb-stat-card">
+                        <div class="lb-stat-value" id="lbAvgBet">0 SOL</div>
+                        <div class="lb-stat-label">Avg Bet Size</div>
+                    </div>
+                    <div class="lb-stat-card">
+                        <div class="lb-stat-value" id="lbActiveMarkets">0</div>
+                        <div class="lb-stat-label">Active Markets</div>
+                    </div>
+                </div>
+                
+                <div class="leaderboard-filters">
+                    <button class="lb-filter active" data-period="all">All Time</button>
+                    <button class="lb-filter" data-period="month">This Month</button>
+                    <button class="lb-filter" data-period="week">This Week</button>
+                </div>
+                <div class="leaderboard-table">
+                    <div class="leaderboard-row header">
+                        <span class="rank">Rank</span>
+                        <span class="user">Trader</span>
+                        <span class="trades">Trades</span>
+                        <span class="winrate">Win Rate</span>
+                        <span class="profit">Profit</span>
+                    </div>
+                    <div id="leaderboardBody"></div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== PORTFOLIO PAGE ===== -->
+    <div id="page-portfolio" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1>Your Portfolio</h1>
+                <p>Track your predictions and profits</p>
+            </div>
+        </section>
+        <section class="portfolio-section">
+            <div class="container">
+                <div id="portfolioContent">
+                    <div class="empty-state">
+                        <div class="empty-icon"><img src="logo.png" class="empty-logo"></div>
+                        <h3>Connect Your Wallet</h3>
+                        <p>Connect your wallet to view your prediction history and profits</p>
+                        <button class="btn-primary" onclick="connectWallet()">Connect Wallet</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ===== CREATE PAGE ===== -->
+    <div id="page-create" class="page">
+        <section class="page-header">
+            <div class="container">
+                <h1>Create a Market</h1>
+                <p>Got alpha? Create a prediction market and earn fees</p>
+            </div>
+        </section>
+        <section class="create-section">
+            <div class="container">
+                <div class="create-card">
+                    <form id="createForm">
+                        <div class="form-group">
+                            <label>Token Ticker *</label>
+                            <input type="text" id="createToken" placeholder="e.g. PEPE, WIF, BONK" maxlength="10" required>
+                            <span class="form-hint">The token this prediction is about</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Market Question *</label>
+                            <textarea id="createQuestion" placeholder="Will $TOKEN reach X market cap by Y date?" rows="2" required></textarea>
+                            <span class="form-hint">Make it clear and specific</span>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea id="createDescription" placeholder="Additional context about this prediction..." rows="2"></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>Resolution Criteria</label>
+                            <textarea id="createResolution" placeholder="How will this market be resolved? What data source?" rows="2"></textarea>
+                            <span class="form-hint">Be specific about how YES/NO is determined</span>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Category *</label>
+                                <select id="createCategory" required>
+                                    <option value="mcap">Market Cap Target</option>
+                                    <option value="price">Price Target</option>
+                                    <option value="flip">Flippening</option>
+                                    <option value="other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>End Date *</label>
+                                <input type="date" id="createEndDate" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Initial Liquidity (SOL) *</label>
+                            <input type="number" id="createLiquidity" placeholder="Minimum 1 SOL" min="1" step="0.1" required>
+                            <span class="form-hint">Seed the market with initial liquidity</span>
+                        </div>
+                        <div class="form-info">
+                            <div class="info-row">
+                                <span>Creator Fee</span>
+                                <span>1% of all trades</span>
+                            </div>
+                            <div class="info-row">
+                                <span>Resolution</span>
+                                <span>Creator resolves or community vote</span>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn-primary btn-block">Create Market</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="logo.png" alt="Poly.fun" class="footer-logo">
+                    <span class="logo-text">poly<span class="accent">.fun</span></span>
+                    <p>Prediction markets for meme coin degens.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Product</h4>
+                        <a href="#" onclick="showPage('markets'); return false;">Markets</a>
+                        <a href="#" onclick="showPage('leaderboard'); return false;">Leaderboard</a>
+                        <a href="#" onclick="showPage('create'); return false;">Create</a>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Community</h4>
+                        <a href="#">Twitter</a>
+                        <a href="#">Discord</a>
+                        <a href="#">Telegram</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <span>© 2024 Poly.fun — Built for degens, by degens.</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bet Modal -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal modal-lg" id="betModal">
+            <button class="modal-close" id="modalClose">&times;</button>
+            
+            <div class="modal-content-scroll">
+                <!-- Market Info -->
+                <div class="modal-market-header">
+                    <img src="" alt="" class="modal-market-img" id="modalImg">
+                    <div class="modal-market-info">
+                        <div class="modal-token" id="modalToken">$TOKEN</div>
+                        <h3 id="modalTitle">Market Title</h3>
+                    </div>
+                </div>
+                
+                <p class="modal-description" id="modalDescription"></p>
+                
+                <!-- Market Stats -->
+                <div class="modal-stats">
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">Volume</span>
+                        <span class="modal-stat-value" id="modalVolume">—</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">End Date</span>
+                        <span class="modal-stat-value" id="modalEndDate">—</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">YES Pool</span>
+                        <span class="modal-stat-value green" id="modalYesPool">0 SOL</span>
+                    </div>
+                    <div class="modal-stat">
+                        <span class="modal-stat-label">NO Pool</span>
+                        <span class="modal-stat-value red" id="modalNoPool">0 SOL</span>
+                    </div>
+                </div>
+                
+                <!-- Resolution -->
+                <div class="modal-resolution">
+                    <h4>Resolution Criteria</h4>
+                    <p id="modalResolution"></p>
+                </div>
+                
+                <!-- Betting Section -->
+                <div class="bet-section">
+                    <h4>Place Your Bet</h4>
+                    <div class="bet-options">
+                        <button class="bet-option yes" id="betYes">
+                            <span class="option-label">YES</span>
+                            <span class="option-odds" id="yesOdds">50¢</span>
+                        </button>
+                        <button class="bet-option no" id="betNo">
+                            <span class="option-label">NO</span>
+                            <span class="option-odds" id="noOdds">50¢</span>
+                        </button>
+                    </div>
+                    <div class="bet-input-section">
+                        <label>Amount (SOL)</label>
+                        <div class="bet-input-row">
+                            <input type="number" id="betAmount" placeholder="0.00" step="0.01" min="0.01">
+                            <div class="quick-amounts">
+                                <button type="button" class="quick-amt" data-amount="0.1">0.1</button>
+                                <button type="button" class="quick-amt" data-amount="0.5">0.5</button>
+                                <button type="button" class="quick-amt" data-amount="1">1</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bet-summary">
+                        <div class="summary-row">
+                            <span>Potential Return</span>
+                            <span class="potential-return" id="potentialReturn">0.00 SOL</span>
+                        </div>
+                        <div class="summary-row">
+                            <span>Profit if Correct</span>
+                            <span class="potential-profit green" id="potentialProfit">+0.00 SOL</span>
+                        </div>
+                    </div>
+                    <button class="btn-primary btn-block" id="placeBetBtn">Place Bet</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
